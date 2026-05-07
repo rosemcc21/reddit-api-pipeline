@@ -1,0 +1,13 @@
+reddit_pipeline:
+  target: dev
+  outputs:
+    dev:
+      type: redshift
+      host: reddit-data-pipeline-workgroup.979667333897.us-east-2.redshift-serverless.amazonaws.com
+      port: 5439
+      user: admin
+      password: MozzarellA6!
+      dbname: dev
+      schema: public
+      threads: 1
+      sslmode: require

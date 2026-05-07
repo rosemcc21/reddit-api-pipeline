@@ -1,0 +1,9 @@
+apache-airflow==2.9.0
+pandas
+boto3
+requests
+sqlalchemy
+psycopg2-binary
+dbt-core==1.7.14
+dbt-redshift==1.7.4
+dbt-postgres

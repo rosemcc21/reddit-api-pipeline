@@ -1,0 +1,1 @@
+{"_invocation_id": "dc0e3be0-9d17-422e-807e-76a604ec488a", "linked": {"0": {"name": "model.reddit_pipeline.avg_score", "type": "model"}, "1": {"name": "model.reddit_pipeline.total_posts", "type": "model"}, "2": {"name": "model.reddit_pipeline.reddit_posts_data", "type": "model"}}}

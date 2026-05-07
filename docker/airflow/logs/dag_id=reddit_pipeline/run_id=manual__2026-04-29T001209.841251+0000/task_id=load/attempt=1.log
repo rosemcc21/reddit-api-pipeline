@@ -1,0 +1,23 @@
+[2026-04-29T00:21:56.891+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-04-29T00:21:56.912+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: reddit_pipeline.load manual__2026-04-29T00:12:09.841251+00:00 [queued]>
+[2026-04-29T00:21:56.918+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: reddit_pipeline.load manual__2026-04-29T00:12:09.841251+00:00 [queued]>
+[2026-04-29T00:21:56.918+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-04-29T00:21:57.033+0000] {taskinstance.py:2327} INFO - Executing <Task(BashOperator): load> on 2026-04-29 00:12:09.841251+00:00
+[2026-04-29T00:21:57.038+0000] {standard_task_runner.py:63} INFO - Started process 189 to run task
+[2026-04-29T00:21:57.041+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'reddit_pipeline', 'load', 'manual__2026-04-29T00:12:09.841251+00:00', '--job-id', '40', '--raw', '--subdir', 'DAGS_FOLDER/reddit_pipeline.py', '--cfg-path', '/tmp/tmpjgihkdmz']
+[2026-04-29T00:21:57.042+0000] {standard_task_runner.py:91} INFO - Job 40: Subtask load
+[2026-04-29T00:21:57.111+0000] {task_command.py:426} INFO - Running <TaskInstance: reddit_pipeline.load manual__2026-04-29T00:12:09.841251+00:00 [running]> on host 303ae4761729
+[2026-04-29T00:21:57.240+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='rose' AIRFLOW_CTX_DAG_ID='reddit_pipeline' AIRFLOW_CTX_TASK_ID='load' AIRFLOW_CTX_EXECUTION_DATE='2026-04-29T00:12:09.841251+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-04-29T00:12:09.841251+00:00'
+[2026-04-29T00:21:57.241+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-04-29T00:21:57.256+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-04-29T00:21:57.257+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '\n        python /opt/airflow/scripts/load_reddit_data.py\n        ']
+[2026-04-29T00:21:57.264+0000] {subprocess.py:86} INFO - Output:
+[2026-04-29T00:22:10.843+0000] {subprocess.py:93} INFO - Beginning upload to AWS...
+[2026-04-29T00:22:10.844+0000] {subprocess.py:93} INFO - Uploaded to Redshift
+[2026-04-29T00:22:10.844+0000] {subprocess.py:93} INFO - Uploaded to s3://reddit-data-pipeline-rosem/reddit-data/cleaned.csv
+[2026-04-29T00:22:10.922+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-04-29T00:22:10.923+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-04-29T00:22:10.982+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=reddit_pipeline, task_id=load, execution_date=20260429T001209, start_date=20260429T002156, end_date=20260429T002210
+[2026-04-29T00:22:11.038+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-04-29T00:22:11.048+0000] {taskinstance.py:3482} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-04-29T00:22:11.089+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
