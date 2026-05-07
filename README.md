@@ -21,7 +21,7 @@ The workflow is orchestrated in Apache Airflow and deployed locally with Docker 
 
 ## Architecture
 
-Raw Reddit Dataset (RS_2019-04m gotten from the [Pushshift Reddit Dataset](https://zenodo.org/records/3608135))
+Raw Reddit Dataset (RS_2019-04 gotten from the [Pushshift Reddit Dataset](https://zenodo.org/records/3608135))
 
 ⇩
 
