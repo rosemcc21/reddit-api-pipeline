@@ -10,7 +10,7 @@ The workflow is orchestrated in Apache Airflow and deployed locally with Docker 
 
 ## High-level flow
 
-1. Extract Reddit data from raw source file (RS_2019-04)
+1. Extract Reddit data from raw source file (RS_2019-04, not included in repo due to file size but can be downloaded on the [Pushshift Reddit Dataset website](https://zenodo.org/records/3608135))
 2. Transform and clean raw JSON into structured tabular data
 3. Store intermediate data as CSV in AWS S3 bucket
 4. Upload processed data to Amazon S3
@@ -21,187 +21,82 @@ The workflow is orchestrated in Apache Airflow and deployed locally with Docker 
 
 ## Architecture
 
-Raw Reddit Dataset (RS_2019-04)
+Raw Reddit Dataset (RS_2019-04m gotten from the [Pushshift Reddit Dataset](https://zenodo.org/records/3608135))
 
-&#x20; |
+⇩
 
-&#x20; v
+Python Extraction Script (pandas)
 
-Python Extraction Script
-
-(pandas)
-
-&#x20; |
-
-&#x20; v
+⇩
 
 Structured CSV
 
-&#x20; |
+⇩
 
-&#x20; v
+Amazon S3 (raw storage)
 
-Amazon S3
+⇩
 
-(raw storage)
+Amazon Redshift Serverless (raw ingestion)
 
-&#x20; |
+⇩
 
-&#x20; v
+dbt (SQL transformations)
 
-Amazon Redshift Serverless
-
-(raw ingestion)
-
-&#x20; |
-
-&#x20; v
-
-dbt
-
-(SQL transformations)
-
-&#x20; |
-
-&#x20; v
+⇩
 
 Analytics-ready Views
 
-&#x20; |
+⇩
 
-&#x20; v
+Apache Airflow (orchestration)
 
-Apache Airflow
-
-(orchestration)
-
-Tech Stack
+## Tech Stack
 
 Orchestration
-
-Apache Airflow
-
-Docker Compose
-
+- Apache Airflow
+- Docker Compose
 Data Processing
-
-Python
-
-pandas
-
+- Python
+- pandas
 Cloud
-
-AWS S3
-
-Amazon Redshift Serverless
-
+- AWS S3
+- Amazon Redshift Serverless
 Transformation
-
-dbt (dbt-core + dbt-redshift)
-
+- dbt (dbt-core + dbt-redshift)
 Infrastructure as Code
-
-Terraform
-
+- Terraform
 Containerization
-
-Docker
-
-reddit-api-pipeline/
-
-├── docker/
-
-│ ├── Dockerfile
-
-│ ├── docker-compose.yml
-
-│ ├── requirements.txt
-
-│ └── airflow/
-
-│ ├── dags/
-
-│ │ └── reddit_pipeline.py
-
-│ ├── data/
-
-│ │ └── airflow.db
-
-│ ├── dbt/
-
-│ │ ├── dbt_project.yml
-
-│ │ ├── profiles.yml
-
-│ │ └── models/
-
-│ │ └── staging_reddit.sql
-
-│ ├── logs/
-
-│ ├── plugins/
-
-│ └── scripts/
-
-│ ├── extract_reddit_data.py
-
-│ ├── upload_to_s3.py
-
-│ └── load_to_redshift.py
-
-│
-
-├── terraform/
-
-│ ├── main.tf
-
-│ ├── providers.tf
-
-│ ├── variables.tf
-
-│ ├── outputs.tf
-
-│ └── terraform.tfvars
-
-│
-
-├── RS_2019-04
-
-├── .gitignore
-
-└── README.md
+- Docker
 
 ## What This Project Does
 
 This project builds an ELT pipeline for Reddit submission data.
 
-Extract
+### Extract
 
 A Python script reads the Reddit JSON dataset line by line, parses relevant fields, and converts the data into a structured pandas DataFrame.
 
-Load
+### Load
 
 The processed dataset is written to CSV, uploaded to Amazon S3, and ingested into Amazon Redshift Serverless as a raw table.
 
-Transform
+### Transform
 
 dbt transforms the raw Redshift table into clean analytical models and views for downstream querying.
 
-Orchestrate
+### Orchestrate
 
 Apache Airflow schedules and orchestrates the complete pipeline using DAGs and task dependencies.
 
-Provision
+### Provision
 
 Terraform provisions the AWS infrastructure required for the pipeline:
+- S3 bucket
+- Redshift Serverless namespace
+- Redshift Serverless workgroup
 
-S3 bucket
-
-Redshift Serverless namespace
-
-Redshift Serverless workgroup
-
-Setup Instructions
+## Setup Instructions
 
 1\. Clone the repository
 
