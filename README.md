@@ -100,139 +100,115 @@ Terraform provisions the AWS infrastructure required for the pipeline:
 
 1\. Clone the repository
 
-git clone <your-repo-url>
+```bash
+git clone https://github.com/rosemcc21/reddit-data-pipeline
 
 cd reddit-api-pipeline
-
+```
 2\. Configure AWS credentials
 
-Ensure AWS credentials are available locally.
+Make sure AWS credentials are available locally.
 
+```bash
 aws configure
+```
 
 This project expects your credentials to be mounted into the Airflow container via:
 
+```bash
 \- \~/.aws:/home/airflow/.aws
+```
 
 3\. Provision AWS infrastructure with Terraform
 
 Navigate to Terraform:
 
+```bash
 cd terraform
+```
 
 Initialize Terraform:
 
+```bash
 terraform init
+```
 
 Preview changes:
 
+```bash
 terraform plan
+```
 
 Create infrastructure:
 
+```bash
 terraform apply
+```
 
-This provisions:
-
-S3 bucket
-
-Redshift Serverless namespace
-
-Redshift Serverless workgroup
+This provisions the S3 bucket and the Redshift Serverless namespace and workgroup.
 
 4\. Configure Airflow environment
 
 Navigate back to the Docker directory:
 
+```bash
 cd ../docker
+```
 
 Create a .env file:
 
+```.env
 AIRFLOW_UID=50000
 
 AIRFLOW\_\_WEBSERVER\_\_SECRET_KEY=super-secret-key
 
 AIRFLOW\_\_DATABASE\_\_SQL_ALCHEMY_CONN=sqlite:////opt/airflow/data/airflow.db
+```
 
 5\. Build and start Airflow
 
+```bash
 docker compose up --build
+```
 
-Airflow UI will be available at:
+Airflow UI will be available at [http://localhost:8080](http://localhost:8080)
 
-http://localhost:8080
-
-Default login:
+Default login is:
 
 Username: admin
 
 Password: admin
 
-6\. Configure dbt
+6\. Configure dbt. The dbt project is located in docker/airflow/dbt/
 
-dbt project is located in:
+Configure your Redshift connection in docker/airflow/dbt/profiles.yml
 
-docker/airflow/dbt/
-
-profiles.yml
-
-Configure your Redshift connection in:
-
-docker/airflow/dbt/profiles.yml
-
-dbt_project.yml
-
-Configure model materialization and dbt project settings in:
-
-docker/airflow/dbt/dbt_project.yml
+Configure model materialization and dbt project settings in docker/airflow/dbt/dbt_project.yml
 
 Test dbt connection:
 
+```bash
 docker exec -it docker-airflow-webserver-1 bash
 
 dbt debug --project-dir /opt/airflow/dbt --profiles-dir /opt/airflow/dbt
+```
 
 Run dbt manually:
 
+```bash
 dbt run --project-dir /opt/airflow/dbt --profiles-dir /opt/airflow/dbt
+```
 
 7\. Run the pipeline
 
-In Airflow UI:
-
-Enable the DAG
-
-Trigger reddit_pipeline
-
-The DAG will:
-
-Extract Reddit data
-
-Upload to S3
-
-Load into Redshift
-
-Run dbt transformations
-
-Airflow DAG
+In Airflow UI, enable and trigger the reddit_pipeline DAG.
 
 The Airflow DAG orchestrates:
 
-extract → parses Reddit raw data
-
-upload_to_s3 → uploads processed CSV to S3
-
-load_to_redshift → loads data into Redshift
-
-dbt_run → transforms raw data into analytics views
-
-Example dbt Model
-
-Example transformation:
-
-select \*
-
-from raw.reddit_posts
+- extract → parses Reddit raw data
+- upload_to_s3 → uploads processed CSV to S3
+- load_to_redshift → loads data into Redshift
+- dbt_run → transforms raw data into analytics views
 
 This model can be extended with:
 
